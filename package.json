@@ -1,0 +1,24 @@
+{
+  "name": "cleaning-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node packages/backend/src/server.js",
+    "dev": "concurrently \"npm run dev --prefix packages/frontend\" \"npm run dev --prefix packages/backend\"",
+    "build": "npm run build --prefix packages/frontend",
+    "test": "npm run test --prefix packages/frontend && npm run test --prefix packages/backend",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "preinstall": "node preinstall.js"
+  },
+  "dependencies": {
+    "concurrently": "^6.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^7.0.0",
+    "prettier": "^2.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}

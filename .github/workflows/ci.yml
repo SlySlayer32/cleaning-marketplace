@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+
+      - name: Install dependencies
+        run: |
+          cd packages/frontend
+          npm install
+          cd ../backend
+          npm install
+
+      - name: Run frontend tests
+        run: |
+          cd packages/frontend
+          npm run test
+
+      - name: Run backend tests
+        run: |
+          cd packages/backend
+          npm run test
+
+      - name: Build frontend
+        run: |
+          cd packages/frontend
+          npm run build
+
+      - name: Build backend
+        run: |
+          cd packages/backend
+          npm run build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v2
+        with:
+          name: frontend-build
+          path: packages/frontend/.next
+          
+      - name: Upload backend build artifacts
+        uses: actions/upload-artifact@v2
+        with:
+          name: backend-build
+          path: packages/backend/dist

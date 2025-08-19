@@ -1,0 +1,40 @@
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String?
+  role      UserRole @default(CUSTOMER)
+  bookings   Booking[]
+}
+
+model Booking {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  providerId  Int
+  service     String
+  date        DateTime
+  status      BookingStatus @default(PENDING)
+  user        User     @relation(fields: [userId], references: [id])
+  provider    User     @relation(fields: [providerId], references: [id])
+}
+
+enum UserRole {
+  CUSTOMER
+  PROVIDER
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELED
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}

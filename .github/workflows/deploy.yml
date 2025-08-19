@@ -1,0 +1,45 @@
+name: Deploy Application
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+
+      - name: Install dependencies
+        run: |
+          cd packages/frontend
+          npm install
+          cd ../backend
+          npm install
+
+      - name: Build frontend
+        run: |
+          cd packages/frontend
+          npm run build
+
+      - name: Build backend
+        run: |
+          cd packages/backend
+          npm run build
+
+      - name: Deploy to production
+        run: |
+          # Add your deployment commands here
+          echo "Deploying application..." 
+
+      - name: Notify deployment success
+        run: |
+          echo "Deployment successful!"

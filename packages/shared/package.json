@@ -1,0 +1,33 @@
+{
+  "name": "shared",
+  "version": "1.0.0",
+  "description": "Shared code for the cleaning marketplace application",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "typescript": "^4.5.4"
+  },
+  "devDependencies": {
+    "jest": "^27.0.6",
+    "ts-jest": "^27.0.3",
+    "@types/jest": "^27.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/cleaning-marketplace.git"
+  },
+  "keywords": [
+    "cleaning",
+    "marketplace",
+    "shared"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/cleaning-marketplace/issues"
+  },
+  "homepage": "https://github.com/yourusername/cleaning-marketplace#readme"
+}

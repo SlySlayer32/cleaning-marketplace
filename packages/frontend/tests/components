@@ -1,0 +1,54 @@
+The /cleaning-marketplace/packages/frontend/tests/components directory is intended for testing UI components. Below are the contents for this directory, including example test files for the Button, Card, and Input components.
+
+cleaning-marketplace/packages/frontend/tests/components/Button.test.tsx:
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import Button from '../../src/components/ui/Button';
+
+describe('Button Component', () => {
+  it('renders the button with the correct text', () => {
+    render(<Button label="Click Me" />);
+    expect(screen.getByText('Click Me')).toBeInTheDocument();
+  });
+
+  it('applies the correct class based on props', () => {
+    render(<Button label="Click Me" primary />);
+    expect(screen.getByText('Click Me')).toHaveClass('primary');
+  });
+});
+
+cleaning-marketplace/packages/frontend/tests/components/Card.test.tsx:
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import Card from '../../src/components/ui/Card';
+
+describe('Card Component', () => {
+  it('renders the card with the correct title', () => {
+    render(<Card title="Card Title" content="Card Content" />);
+    expect(screen.getByText('Card Title')).toBeInTheDocument();
+    expect(screen.getByText('Card Content')).toBeInTheDocument();
+  });
+});
+
+cleaning-marketplace/packages/frontend/tests/components/Input.test.tsx:
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import Input from '../../src/components/ui/Input';
+
+describe('Input Component', () => {
+  it('renders the input with the correct placeholder', () => {
+    render(<Input placeholder="Enter text" />);
+    expect(screen.getByPlaceholderText('Enter text')).toBeInTheDocument();
+  });
+
+  it('calls onChange handler when input value changes', () => {
+    const handleChange = jest.fn();
+    render(<Input placeholder="Enter text" onChange={handleChange} />);
+    const input = screen.getByPlaceholderText('Enter text');
+    input.value = 'New Value';
+    input.dispatchEvent(new Event('input'));
+    expect(handleChange).toHaveBeenCalled();
+  });
+});
+
+This setup includes tests for the Button, Card, and Input components, ensuring they render correctly and respond to user interactions.

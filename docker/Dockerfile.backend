@@ -1,0 +1,25 @@
+FROM node:16
+
+# Set the working directory
+WORKDIR /app
+
+# Copy package.json and package-lock.json
+COPY packages/backend/package*.json ./
+
+# Install dependencies
+RUN npm install --production
+
+# Copy the rest of the application code
+COPY packages/backend/src ./src
+
+# Copy the Prisma schema and migrations
+COPY packages/backend/prisma ./prisma
+
+# Build the TypeScript code
+RUN npm run build
+
+# Expose the application port
+EXPOSE 3000
+
+# Start the application
+CMD ["node", "dist/server.js"]
